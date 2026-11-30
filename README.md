@@ -31,9 +31,11 @@ Guía práctica, visual y paso a paso —pensada para **personas sin conocimient
 
 ## 1. ¿Cuándo necesitas esta guía?
 
+> **Contexto real de este caso:** En mi unidad (el modelo reciente con el logotipo `M-VAVE` debajo de la pantalla), tras fallar una actualización de firmware, al encender el FM-1 **la pantalla se quedaba en negro produciendo algunos glitches visuales**, sin arrancar ni responder a ningún botón y quedando totalmente inutilizable.
+
 Este tutorial es para ti si se cumplen **todas** estas condiciones tras una actualización fallida o interrumpida:
 
-* Al encender el M-VAVE FM-1, **la pantalla se queda completamente en negro**.
+* Al encender el M-VAVE FM-1, **la pantalla se queda en negro** (o hace ligeros *glitches* / destellos sin llegar a mostrar el sistema).
 * Al enchufarlo al ordenador con un cable USB-C normal, los programas de actualización (el oficial de M-VAVE u otros) dicen **"FM-1 not found"**.
 * El ordenador **no detecta absolutamente nada** por USB (ni dispositivo MIDI ni una unidad llamada `WL82 UBOOT1.00`).
 * Mantener pulsado `OCT-` al encender, o `OCT-` + `OCT+` + `HOME` durante 5 segundos, tampoco hace nada.
