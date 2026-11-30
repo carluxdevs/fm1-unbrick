@@ -86,10 +86,12 @@ Antes de tocar ningún cable, descarga estos archivos en tu ordenador:
    * Ve a [github.com/Quixotic7/MvaveFM1Unbricker](https://github.com/Quixotic7/MvaveFM1Unbricker).
    * Pulsa el botón verde **`Code`** → **`Download ZIP`**.
    * Descomprime el archivo ZIP dentro de tu carpeta **Descargas** (te quedará una carpeta llamada `MvaveFM1Unbricker-main`).
-3. **Firmware oficial V15 del FM-1 (`FM-1.fwsc` / `FM-1v15.fwsc`):**
-   * Descárgalo desde [Quixotic7/FM1Backups](https://github.com/Quixotic7/FM1Backups) o desde la página oficial de M-VAVE ([m-vave.com/product?id=fm-1](https://www.m-vave.com/product?id=fm-1)).
-   * Copia el archivo `.fwsc` **dentro de la carpeta `MvaveFM1Unbricker-main`**.
-   * ⚠️ **Usa la versión V15**, no la V16. El sistema de rescate comprueba que el archivo es la V15 oficial mediante su firma digital (*hash*). Una vez que el FM-1 reviva en V15, ya podrás actualizarlo normalmente al firmware que quieras.
+3. **Firmware oficial V15 del FM-1 (`FM-1v15.fwsc`):**
+   * **Descarga directa desde este repositorio:** haz clic en **[assets/FM-1v15.fwsc](assets/FM-1v15.fwsc)** (y luego pulsa el icono de descarga *Download raw file* arriba a la derecha en GitHub).
+   * *Alternativas:* también puedes conseguirlo en [Quixotic7/FM1Backups](https://github.com/Quixotic7/FM1Backups) o en la web oficial de M-VAVE ([m-vave.com/product?id=fm-1](https://www.m-vave.com/product?id=fm-1)) *(nota: M-VAVE a veces solo enlaza la última versión V16)*.
+   * Copia el archivo `FM-1v15.fwsc` **dentro de la carpeta `MvaveFM1Unbricker-main`**.
+   * ⚠️ **Usa la versión V15**, no la V16. El sistema de rescate comprueba automáticamente que el archivo es la V15 oficial mediante su firma digital (*sha256* de archivo `db1642b2…`, región firmware `6edf3c37…`). Una vez que el FM-1 reviva en V15, ya podrás actualizarlo normalmente al firmware que quieras.
+   * *(Este binario pertenece a M-VAVE y se adjunta en `assets/` únicamente como respaldo para facilitar la recuperación).*
 
 ---
 

@@ -20,6 +20,7 @@ logs/
 *.bin
 *.log
 *.fwsc
+!assets/FM-1v15.fwsc
 
 # Herramientas descargadas o generadas localmente
 jl-uboot-tool/
