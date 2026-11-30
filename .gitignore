@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Backups, volcados de memoria y logs de recuperación (contienen datos personales del dispositivo)
+backups/
+logs/
+*.bin
+*.log
+*.fwsc
+
+# Herramientas descargadas o generadas localmente
+jl-uboot-tool/
+*.uf2
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
