@@ -71,7 +71,9 @@ La pequeña placa **RP2040-Zero** actúa como una "llave puente" entre tu ordena
 | **Cinta aislante** | Para tapar la punta del cable rojo. | Evita cortocircuitos accidentales. |
 
 <p align="center">
-  <img src="assets/rp2040-zero.jpg" alt="Placa RP2040-Zero" width="300" />
+  <img src="assets/rp2040-zero.jpg" alt="Placa RP2040-Zero" width="280" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/cable-usbc-dupont.jpg" alt="Cable USB-C a 4 pines Dupont (pigtail)" width="320" />
 </p>
 
 ---
