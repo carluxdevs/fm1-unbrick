@@ -67,7 +67,7 @@ La pequeña placa **RP2040-Zero** actúa como una "llave puente" entre tu ordena
 | **Tira de pines macho (2.54 mm)** | Para conectar los cables Dupont a la placa. | A menudo viene incluida con la RP2040-Zero sin soldar. |
 | **1 cable USB-C macho a 4 pines Dupont hembra** (*pigtail*) | Conecta el puerto USB-C del FM-1 a los pines de la placa. | Trae 4 cables sueltos: normalmente **verde, blanco, negro y rojo**. |
 | **1 cable USB-C de DATOS** | Conecta la RP2040-Zero a tu ordenador. | ⚠️ **Tiene que transmitir datos.** Muchos cables de cargador son solo de corriente y no sirven. |
-| **Soldador y estaño** | Para fijar los pines a la placa RP2040-Zero. | **Imprescindible:** meter los pines sin soldar no hace buen contacto. Si no tienes soldador, cualquier tienda de reparación te da 3 puntos en un minuto. |
+| **Soldador y estaño** *(o el truco del alambre bajo tu propio riesgo 😅)* | Para asegurar el contacto eléctrico entre los pines y la placa RP2040-Zero. | **Lo recomendable es soldar** (en cualquier tienda de electrónica te dan 3 puntos en un minuto). *Nota personal:* yo **no llegué a soldar**: usé un alambre plastificado apretando ambas tiras de pines para hacer tensión contra el cobre. Reconozco abiertamente que es una chapuza casera, ¡pero a mí me funcionó sin tener que soldar! (Ver fotos abajo). |
 | **Cinta aislante** | Para tapar la punta del cable rojo. | Evita cortocircuitos accidentales. |
 
 <p align="center">
@@ -132,7 +132,16 @@ Los programas internos usan exactamente las mismas señales del chip (`GP0`, `GP
 </p>
 
 > [!IMPORTANT]
-> **Nunca** dejes los pines metidos "a presión" sin soldar. Aunque parezca que encajan, quedan bailando dentro del agujero dorado y el ordenador no detectará el FM-1 (o dará fallos aleatorios como `false ACK`).
+> **Nunca** dejes los pines metidos "a presión" sin más: quedan bailando dentro del agujero dorado y el ordenador no detectará el FM-1 (o dará fallos aleatorios como `false ACK`).
+>
+> **¿Y si no tienes soldador? El "método chapuza" del alambre que me salvó:**
+> Si tienes soldador, **suelda** (es lo limpio y seguro). Pero reconozco con total sinceridad y algo de vergüenza técnica que **yo no soldé**: como no quería esperar a soldar, pasé un **alambre plastificado** rodeando las dos tiras de pines amarillas y apretándolo para crear tensión lateral, forzando así que los pines hicieran contacto firme contra el borde dorado de los agujeros. Es una chapuza de campeonato, lo sé... ¡pero me funcionó a la perfección para revivir el FM-1 sin tocar un soldador! Aquí puedes ver cómo quedó mi montaje real:
+
+<p align="center">
+  <img src="assets/rp2040-zero-sin-soldar-alambre.jpg" alt="Truco del alambre creando tensión en los pines amarillos sin soldar" width="260" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/rp2040-zero-cableado-final.jpg" alt="Montaje final con alambre en Cara A y cables Dupont en Cara B" width="320" />
+</p>
 
 ---
 
@@ -323,8 +332,9 @@ Si después de verificar cables, soldadura y carga tu placa siguiera sin conecta
 * **Con otro M-VAVE FM-1 que funcione:** [m-unbricker](https://jvitkauskas.github.io/m-unbricker/) (rescate directo usando un cable USB-C a USB-C entre ambos equipos).
 * **Con un M5Stack Cardputer:** [cardputer-synth-rescue](https://github.com/jvitkauskas/cardputer-synth-rescue).
 
-### Créditos y repositorios originales
-Este tutorial documenta en español la experiencia paso a paso usando el excelente trabajo de la comunidad:
+### Agradecimientos y créditos originales
+
+**Muchas gracias a todos los autores y mantenedores de los repositorios originales** (`Quixotic7`, `kurogedelic` / Leo Kuroshita, `kagaimiq`, `jvitkauskas`, `u/acrawf1`, `u/International-Soup24` y la comunidad de `r/MVaveFM1`). Gracias a su trabajo, sus herramientas y sus guías detalladas pude recuperar mi unidad cuando parecía totalmente muerta. Este repositorio es simplemente una traducción y adaptación práctica en español de su increíble trabajo:
 
 * **[Quixotic7/MvaveFM1Unbricker](https://github.com/Quixotic7/MvaveFM1Unbricker)** y su guía original **[TRANSPORTER-GUIDE.md](https://github.com/Quixotic7/MvaveFM1Unbricker/blob/main/TRANSPORTER-GUIDE.md)** (scripts `fm1_transporter_recover.py` y `fm1_unbrick.py`).
 * **[kurogedelic/FM-1-transporter](https://github.com/kurogedelic/FM-1-transporter)** (Leo Kuroshita / Hügelton Instruments) — firmware *FM-1 Transporter* para RP2040.
