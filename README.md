@@ -137,7 +137,7 @@ Los programas internos usan exactamente las mismas señales del chip (`GP0`, `GP
 > **Nunca** dejes los pines metidos "a presión" sin más: quedan bailando dentro del agujero dorado y el ordenador no detectará el FM-1 (o dará fallos aleatorios como `false ACK`).
 >
 > **¿Y si no tienes soldador? El "método chapuza" del alambre que me salvó:**
-> Si tienes soldador, **suelda** (es lo limpio y seguro). Pero reconozco con total sinceridad y algo de vergüenza técnica que **yo no soldé**: como no quería esperar a soldar, pasé un **alambre plastificado** rodeando las dos tiras de pines amarillas y apretándolo para crear tensión lateral, forzando así que los pines hicieran contacto firme contra el borde dorado de los agujeros. Es una chapuza de campeonato, lo sé... ¡pero me funcionó a la perfección para revivir el FM-1 sin tocar un soldador! Aquí puedes ver cómo quedó mi montaje real:
+> Si tienes soldador, **suelda** (es lo limpio y seguro). Pero reconozco que **yo no soldé**. Como no quería esperar a soldar, pasé un **alambre plastificado** rodeando las dos tiras de pines amarillas y apretándolo para crear tensión lateral, forzando así que los pines hicieran contacto firme contra el borde dorado de los agujeros. Es una chapuza de campeonato, lo sé... ¡pero me funcionó a la perfección para revivir el FM-1 sin tocar un soldador! Aquí puedes ver cómo quedó mi montaje real:
 
 <p align="center">
   <img src="assets/rp2040-zero-sin-soldar-alambre.jpg" alt="Truco del alambre creando tensión en los pines amarillos sin soldar" width="260" />
