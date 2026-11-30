@@ -3,7 +3,13 @@
 Guía práctica, visual y paso a paso —pensada para **personas sin conocimientos técnicos**— para recuperar un sintetizador **M-VAVE FM-1** que se ha quedado con la **pantalla completamente en negro** y **no responde por USB**, utilizando una placa **RP2040-Zero** (o **Seeed Studio XIAO RP2040**) en **macOS** *(también válida para Windows y Linux)*.
 
 > [!WARNING]
-> **Uso bajo tu propia responsabilidad.** Esta guía documenta un proceso de recuperación real probado con éxito en un M-VAVE FM-1 (incluida la variante con chip flash `0xB36014`) en macOS. No modifica el gestor de arranque base (`0x0000..0x3FFF`), realiza antes una copia de seguridad doble de tu memoria y verifica cada byte al escribir.
+> **Uso bajo tu propia responsabilidad.** Esta guía documenta un proceso de recuperación real probado con éxito en un **M-VAVE FM-1 con el logotipo `M-VAVE` debajo de la pantalla** (lote reciente con chip de memoria flash `0xB36014`, 1 MiB) en **macOS**. No modifica el gestor de arranque base (`0x0000..0x3FFF`), realiza antes una copia de seguridad doble de tu memoria y verifica cada byte al escribir.
+
+<p align="center">
+  <img src="assets/fm1-modelo-logo.jpg" alt="M-VAVE FM-1 con el logotipo M-VAVE debajo de la pantalla" width="420" />
+</p>
+
+> **Sobre este modelo (logo `M-VAVE` debajo de la pantalla):** Las unidades recientes que llevan este logotipo frontal suelen montar el chip de memoria flash `0xB36014` en lugar del `0x856014` de los primeros lotes. Por eso es muy importante usar una versión actualizada de `MvaveFM1Unbricker` (que ya acepta ambos chips sin errores) y no intentar restaurar directamente V16 con el *Transporter*.
 
 ---
 
@@ -18,7 +24,8 @@ Guía práctica, visual y paso a paso —pensada para **personas sin conocimient
 7. [Tutorial paso a paso](#7-tutorial-paso-a-paso)
 8. [Cómo evitar que vuelva a bloquearse en el futuro](#8-cómo-evitar-que-vuelva-a-bloquearse-en-el-futuro)
 9. [Solución de problemas comunes (lo que suele fallar)](#9-solución-de-problemas-comunes-lo-que-suele-fallar)
-10. [Rutas alternativas y referencias](#10-rutas-alternativas-y-referencias)
+10. [Recomendaciones sobre firmwares (V14, V15, V16 y alternativos)](#10-recomendaciones-sobre-firmwares-v14-v15-v16-y-alternativos)
+11. [Rutas alternativas y referencias](#11-rutas-alternativas-y-referencias)
 
 ---
 
@@ -272,7 +279,40 @@ Es el problema más común y **casi siempre es físico** en los 3 cables entre l
 
 ---
 
-## 10. Rutas alternativas y referencias
+## 10. Recomendaciones sobre firmwares (V14, V15, V16 y alternativos)
+
+Una vez que hayas resucitado tu FM-1 en **V15**, quizá te preguntes qué versión de sistema te conviene instalar o si merece la pena pasar a la **V16**. Puedes consultar las comparativas y experiencias de otros usuarios en el hilo oficial del foro: **[forum.m-vave.com/topic/89](https://forum.m-vave.com/topic/89)**.
+
+### Resumen rápido de diferencias
+
+| Firmware | Qué ofrece | Cuándo elegirlo |
+| :--- | :--- | :--- |
+| **Oficial V15** *(el de este rescate)* | Sintetizador FM estilo DX7 clásico (monotímbrico, hasta 12 voces, secuenciador de 16 pasos) y correcciones de luces/LEDs en el modelo negro. | **Siempre primero para recuperar el aparato.** Es estable, ligero y cabe en la zona segura del *Transporter*. |
+| **FM1 Open V14** *(Open Source)* | Versión oficial abierta con 8 pistas (`NORMAL`, `PLAY`, `OFF`), 8 ranuras de *samples* (~19.55 s), librería DX7 de 128 voces, *Tap Tempo*, *Delay* sincronizado y editor web ([Workbench](https://open.m-vave.com/fm1-workbench)). | Si te gusta trastear con el editor web oficial abierto, usar *samples* + pistas independientes o modificar/compilar mejoras. |
+| **Oficial V16** | Salto grande de funciones: **8 partes multitímbricas**, **20 voces de polifonía**, secuenciador de **64 pasos**, matriz de arreglos 8×8, efectos globales en estéreo y nuevo mapa MIDI CC (`CC70–93`). | Si quieres exprimir el FM-1 con el software oficial más completo (múltiples sonidos sonando a la vez y secuencias largas). |
+| **Comunidad** *(Felucca / ChoralRoot / Melodee)* | Firmwares alternativos creados por la comunidad con flujos de trabajo y funciones propias. | Si buscas funciones concretas de esos proyectos y sabes hacer copias de seguridad antes de cambiar de sistema. |
+
+---
+
+### Qué tener en cuenta con la V16 y si es recomendable instalarla
+
+Antes de dar el salto a la **V16 oficial** (anunciada y comentada en **[forum.m-vave.com/topic/23](https://forum.m-vave.com/topic/23)**), ten muy en cuenta estos puntos:
+
+1. **Nunca la uses para el rescate con el *Transporter*:**
+   La V16 oficial es más grande que la V15 (llega hasta `0xA8FFF` en lugar de `0x92FFF`) y trae **su propio gestor de arranque (*bootloader*) más grande**. La herramienta de rescate bloquea V16 en modo `restore` / *Transporter* para evitar dejar el aparato a medias. Primero revive siempre con **V15**, y solo después actualiza si quieres.
+2. **Cambiar a V16 modifica el arranque y complica volver atrás:**
+   En algunas unidades (especialmente en lotes nuevos como el del logo frontal con chip `0xB36014`), pasar a V16 o a ciertos firmwares hace más difícil volver a V15 desde herramientas web normales: para bajar de V16 a V15 o restaurar V16 directamente desde cero hace falta el modo USB `WL82 UBOOT1.00` (usando `full-restore` en `fm1_unbrick.py`) o la utilidad oficial correspondiente.
+3. **Cambios de compatibilidad:**
+   * Los proyectos, muestras (*samples*) y ajustes **no son intercambiables** entre firmwares distintos (V15, Open V14, Felucca, V16). Exporta siempre tus copias antes de cambiar.
+   * La V16 cambia los controles **MIDI CC** de los efectos (pasa a usar `CC70–93` en vez de `CC0–23`), por lo que editores o plantillas antiguas pueden dejar de coincidir.
+
+#### Entonces, ¿es recomendable instalar V16?
+* **SÍ es recomendable** si ya has recuperado el FM-1 en V15, quieres usar el FM-1 como sintetizador multitímbrico de **8 partes y 20 voces** con secuenciador de **64 pasos**, y vas a actualizar siguiendo todas las precauciones (**batería al 100%**, cable directo sin hubs, Mac con `caffeinate -dimsu` y leyendo antes los avisos de **[forum.m-vave.com/topic/23](https://forum.m-vave.com/topic/23)**).
+* **NO la instales todavía (quédate en V15 o Open V14)** si acabas de resucitar el equipo y quieres estabilidad inmediata sin volver a tocar el *bootloader*, si usas firmwares alternativos de la comunidad (*Felucca* / *ChoralRoot*), o si dependes de editores web pensados para V14/V15.
+
+---
+
+## 11. Rutas alternativas y referencias
 
 Si después de verificar cables, soldadura y carga tu placa siguiera sin conectar, también existen otras rutas documentadas en el proyecto original:
 
@@ -287,3 +327,5 @@ Este tutorial documenta en español la experiencia paso a paso usando el excelen
 * **[kagaimiq/jl-uboot-tool](https://github.com/kagaimiq/jl-uboot-tool)** — cargador USB `wl82loader.bin` para chips JieLi WL82 / AC791N.
 * **[Quixotic7/FM1Backups](https://github.com/Quixotic7/FM1Backups)** — copias de seguridad oficiales de referencia (V15, V16).
 * **[Guía ilustrada en inglés de MvaveFM1Unbricker](https://quixotic7.github.io/MvaveFM1Unbricker/)**.
+* **[Foro M-VAVE: Comparativa / recomendaciones de firmwares (topic/89)](https://forum.m-vave.com/topic/89)**.
+* **[Foro M-VAVE: Información y notas sobre V16 (topic/23)](https://forum.m-vave.com/topic/23)**.
