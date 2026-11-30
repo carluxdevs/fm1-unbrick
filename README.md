@@ -1,4 +1,4 @@
-# Guía completa para revivir un M-VAVE FM-1 bloqueado (*hard-brick*) en Español
+# Guía completa para revivir un M-VAVE FM-1 bloqueado (*hard-brick*)
 
 Guía práctica, visual y paso a paso —pensada para **personas sin conocimientos técnicos**— para recuperar un sintetizador **M-VAVE FM-1** que se ha quedado con la **pantalla completamente en negro** y **no responde por USB**, utilizando una placa **RP2040-Zero** (o **Seeed Studio XIAO RP2040**) en **macOS** *(también válida para Windows y Linux)*.
 
